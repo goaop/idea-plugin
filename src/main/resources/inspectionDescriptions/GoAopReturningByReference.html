@@ -1,8 +1,10 @@
 <html>
 <body>
-Reports methods declared <code>function &amp;name()</code> that are selected by an advice.
-Go! AOP 4.0 can not weave them, because the joinpoint would return a copy instead of the reference:
-weaving fails with a <code>WeavingException</code>.
-<p>Exclude such methods from the pointcut with <code>&amp;&amp; !matchReturningByReference()</code>.</p>
+Reports methods declared <code>function &amp;name()</code> that a behavior (advice) is attached to.
+Go! AOP 4.0 can not compile them, because the call context would return a copy instead of the reference:
+compiling the class fails with a <code>WeavingException</code>.
+<p>Exclude such methods from the matching rule (pointcut) with <code>&amp;&amp; !matchReturningByReference()</code>.</p>
+<p>See <a href="https://aopphp.com/docs/limitations-upgrading/#methods-returning-by-reference">Methods returning by reference</a>
+  in the Go! AOP documentation.</p>
 </body>
 </html>

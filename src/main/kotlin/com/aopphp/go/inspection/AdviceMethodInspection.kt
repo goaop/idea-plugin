@@ -31,7 +31,7 @@ class AdviceMethodInspection : LocalInspectionTool() {
                 adviceAttributes.drop(1).forEach { attribute ->
                     holder.registerProblem(
                         attribute,
-                        "Only one advice attribute per method is allowed: split it into one method per advice",
+                        "Only one behavior attribute per method is allowed: split it into one method per behavior",
                         ProblemHighlightType.GENERIC_ERROR
                     )
                 }
@@ -40,7 +40,7 @@ class AdviceMethodInspection : LocalInspectionTool() {
                     val nameIdentifier = method.nameIdentifier ?: return
                     holder.registerProblem(
                         nameIdentifier,
-                        "Advice method '${method.name}' must be public: Go! AOP 4.0 calls advices as first-class callables",
+                        "Behavior method '${method.name}' must be public: Go! AOP 4.0 attaches behaviors (advices) as first-class callables",
                         ProblemHighlightType.GENERIC_ERROR,
                         MakePublicFix()
                     )

@@ -1,12 +1,15 @@
 <html>
 <body>
-Reports advice methods that the Go! AOP 4.0 aspect loader rejects with an <code>AspectException</code>:
+Reports behavior methods (advices) that the Go! AOP 4.0 loader rejects with an <code>AspectException</code>:
 <ul>
   <li>a method with <code>#[Before]</code>, <code>#[After]</code>, <code>#[Around]</code> or <code>#[AfterThrowing]</code>
-    that is not <code>public</code>: generated proxies call advices as first-class callables on the aspect instance;</li>
-  <li>a method with more than one advice attribute: split it into one method per advice.
-    <code>#[Pointcut]</code> may still be combined with an advice.</li>
+    that is not <code>public</code>: behaviors are attached as first-class callables on the instance of the behavior
+    class (aspect), so they must be callable from outside;</li>
+  <li>a method with more than one behavior attribute: split it into one method per behavior.
+    <code>#[Pointcut]</code> may still be combined with a behavior attribute.</li>
 </ul>
-<p>The quick-fix makes the advice method public.</p>
+<p>The quick-fix makes the behavior method public.</p>
+<p>See <a href="https://aopphp.com/docs/limitations-upgrading/#behavior-methods-must-be-public">Behavior methods must be public</a>
+  in the Go! AOP documentation.</p>
 </body>
 </html>

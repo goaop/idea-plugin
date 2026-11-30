@@ -15,7 +15,8 @@ import com.jetbrains.php.lang.psi.elements.PhpClassMember
 import com.jetbrains.php.lang.psi.elements.PhpNamedElement
 
 /**
- * Provides gutter icons on aspect methods/fields pointing to the elements they advise.
+ * Provides gutter icons on behaviors (advices) and class extensions (introductions) of behavior classes (aspects),
+ * pointing to the code they are attached to.
  */
 class AdvisorLineMarkerProvider : RelatedItemLineMarkerProvider() {
 
@@ -45,10 +46,10 @@ class AdvisorLineMarkerProvider : RelatedItemLineMarkerProvider() {
         )
         builder.setTooltipText(
             when {
-                matched.size > 1 && isIntroduction -> "Navigate to classes with this introduction"
-                matched.size > 1 -> "Navigate to advised elements"
-                isIntroduction -> "Introducing into '${matched[0].fqn}'"
-                else -> "Advising '${matched[0].fqn}'"
+                matched.size > 1 && isIntroduction -> "Navigate to the classes this class extension applies to"
+                matched.size > 1 -> "Navigate to the code this behavior is attached to"
+                isIntroduction -> "Extends '${matched[0].fqn}'"
+                else -> "Attached to '${matched[0].fqn}'"
             }
         )
         builder.setTargets(matched)

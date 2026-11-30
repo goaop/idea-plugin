@@ -28,7 +28,7 @@ class PointcutAnnotatorTest : BasePlatformTestCase() {
     }
 
     fun testDynamicPointcutIsReported() {
-        assertProblem("dynamic(public App\\Foo->save*(*))", "dynamic() pointcut was removed in Go! AOP 4.0")
+        assertProblem("dynamic(public App\\Foo->save*(*))", "dynamic() rule was removed in Go! AOP 4.0")
     }
 
     fun testDynamicPointcutQuickFixUsesTheMagicMethod() {
@@ -40,7 +40,7 @@ class PointcutAnnotatorTest : BasePlatformTestCase() {
     }
 
     fun testCflowbelowPointcutIsReported() {
-        assertProblem("cflowbelow(execution(public App\\Foo->bar(*)))", "cflowbelow() pointcut is not supported")
+        assertProblem("cflowbelow(execution(public App\\Foo->bar(*)))", "cflowbelow() rule is not supported")
     }
 
     fun testOnlyOneGroupOfAlternatives() {
@@ -82,7 +82,7 @@ class PointcutAnnotatorTest : BasePlatformTestCase() {
         val problems = myFixture.doHighlighting()
             .filter { it.severity == HighlightSeverity.ERROR }
             .mapNotNull { it.description }
-        assertTrue(problems.toString(), problems.any { it.contains("Unknown pointcut 'missing'") })
+        assertTrue(problems.toString(), problems.any { it.contains("Unknown named rule 'missing'") })
         assertFalse(problems.toString(), problems.any { it.contains("'fooMethods'") })
     }
 }

@@ -38,7 +38,7 @@ class PointcutAnnotator : Annotator {
             is DynamicExecutionPointcut -> annotateDynamic(element, holder)
             is CflowbelowPointcut -> holder.newAnnotation(
                 HighlightSeverity.ERROR,
-                "The cflowbelow() pointcut is not supported by Go! AOP 4.0"
+                "The cflowbelow() rule is not supported by Go! AOP 4.0"
             ).range(element.firstChild).create()
             is MemberModifiers -> annotateModifiers(element, holder)
             is FunctionExecutionReference -> annotateFunction(element, holder)
@@ -56,7 +56,7 @@ class PointcutAnnotator : Annotator {
     private fun annotateDynamic(element: DynamicExecutionPointcut, holder: AnnotationHolder) {
         val builder = holder.newAnnotation(
             HighlightSeverity.ERROR,
-            "The dynamic() pointcut was removed in Go! AOP 4.0: intercept the magic method and read the invoked name from the arguments"
+            "The dynamic() rule was removed in Go! AOP 4.0: intercept the magic method and read the invoked name from the arguments"
         ).range(element.firstChild)
         val memberReference = element.memberReference
         val isStatic = memberReference.memberAccessType.text == "::"
@@ -105,7 +105,7 @@ class PointcutAnnotator : Annotator {
     private fun annotateReference(element: PointcutReference, holder: AnnotationHolder) {
         val name = element.namePatternPart
         if (name.text.contains('*') || name.text.contains('|')) {
-            holder.newAnnotation(HighlightSeverity.ERROR, "A pointcut reference names one pointcut, patterns are not allowed")
+            holder.newAnnotation(HighlightSeverity.ERROR, "A reference to a named rule takes one name, patterns are not allowed")
                 .range(name).create()
             return
         }
@@ -116,10 +116,10 @@ class PointcutAnnotator : Annotator {
 
         val method = PointcutReferenceResolver.resolveMethod(element)
         if (method == null || !PointcutReferenceResolver.isNamedPointcut(method)) {
-            val owner = if (isSelf) "this aspect" else classFqn.removePrefix("\\")
+            val owner = if (isSelf) "this behavior class" else classFqn.removePrefix("\\")
             holder.newAnnotation(
                 HighlightSeverity.ERROR,
-                "Unknown pointcut '${name.text}': no method with #[Pointcut] in $owner"
+                "Unknown named rule '${name.text}': no method with #[Pointcut] in $owner"
             ).range(name).create()
         }
     }

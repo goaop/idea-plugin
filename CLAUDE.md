@@ -70,10 +70,10 @@ can explain the migration.
 | Language injector | `PointcutQueryLanguageInjector`                                   | Injects pointcut language into the expression of `Go\Lang\Attribute\*` attributes and `PointcutBuilder` calls (`GoAopAttributes.isPointcutExpression`) |
 | Language injector | `PhpDealAssertInjector`                                           | Injects PHP into Php-Deal assertions                                          |
 | Completion        | `PointcutCompletionContributor` → `completion/`                   | Keywords, modifiers, classes, members, attributes, `$this->` pointcuts        |
-| Line markers      | `AdvisedElementsLineMarkerProvider` / `AdvisorLineMarkerProvider` | Navigation between advices/introductions and advised PHP elements             |
+| Line markers      | `AdvisedElementsLineMarkerProvider` / `AdvisorLineMarkerProvider` | Navigation between behaviors/class extensions and the PHP code they are attached to |
 | Index             | `AttributePointcutExpressionIndex`                                | Compiled pointcut of every aspect member (Java-serialized: bump `getVersion()` when pointcut classes change) |
 | Annotators        | `AttributeAnnotator` / `PointcutAnnotator`                        | Attribute class checks; Go! AOP 4.0 errors and migration hints in pointcuts   |
-| Inspections       | `inspection/`                                                     | PHP-side aspect rules: public advices, one advice per method, removed attributes, advised by-reference methods |
+| Inspections       | `inspection/`                                                     | PHP-side rules for behavior classes: public behaviors, one behavior attribute per method, removed attributes, by-reference methods with a behavior |
 | References        | `reference/`                                                      | Navigation, Find Usages and Rename for classes, members and named pointcuts   |
 | Navigation bar    | `navigation/PointcutNavBarExtension`                              | Shows an injected pointcut by its host attribute or `PointcutBuilder` call    |
 
@@ -85,6 +85,17 @@ of composites (`AndPointcut`, `OrPointcut`, `NotPointcut`) over leaf pointcuts (
 `IntroductionPointcut`); the `PointFilter` hierarchy (`ModifierMatcherFilter`, `ReturnTypeFilter`,
 `InheritanceClassFilter`...) matches classes and modifiers. Keep the semantics in line with the framework classes of the
 same name. Members are matched in the class that declares them; `PointcutAdvisor` runs the matching for line markers.
+
+### Wording of user-facing texts
+
+The README (its `Plugin description` block is the Marketplace page), `plugin.xml` display names, inspection
+descriptions and every message, tooltip and quick-fix name follow the wording of the Go! AOP docs (aopphp.com and the
+framework README): **declarative behaviors** attached as **dynamic middleware**. Use the everyday words and add the API
+name in parentheses where the reader needs to connect it with code: behavior class (aspect), behavior (advice),
+matching rule and named rule (pointcut), call context (joinpoint), compile step (weaving), class extension
+(introduction). Say "a method with a behavior" or "attached to", not "advised". Code, class names, attributes
+(`#[Around]`, `#[Pointcut]`), framework exceptions and the language ID `Go! AOP Pointcut query` keep the API names; the
+"pointcut language" and "pointcut playground" stay product names.
 
 ### Plugin dependencies
 

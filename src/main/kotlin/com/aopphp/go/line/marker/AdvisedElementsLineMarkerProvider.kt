@@ -14,7 +14,8 @@ import com.jetbrains.php.lang.psi.elements.PhpClass
 import com.jetbrains.php.lang.psi.elements.PhpNamedElement
 
 /**
- * Provides gutter icons on PHP methods/fields/classes that are advised by AOP aspects.
+ * Provides gutter icons on PHP methods, properties and classes that have behaviors (advices) or class extensions
+ * (introductions) attached, pointing back to them.
  */
 class AdvisedElementsLineMarkerProvider : RelatedItemLineMarkerProvider() {
 
@@ -43,10 +44,10 @@ class AdvisedElementsLineMarkerProvider : RelatedItemLineMarkerProvider() {
         )
         builder.setTooltipText(
             when {
-                advices.size > 1 && isIntroduction -> "Navigate to AOP introductions"
-                advices.size > 1 -> "Navigate to AOP advices"
-                isIntroduction -> "Introduced by '${advices[0].fqn}'"
-                else -> "Advised by '${advices[0].fqn}'"
+                advices.size > 1 && isIntroduction -> "Navigate to the class extensions of this class"
+                advices.size > 1 -> "Navigate to the behaviors attached here"
+                isIntroduction -> "Extended by '${advices[0].fqn}'"
+                else -> "Behavior '${advices[0].fqn}' is attached here"
             }
         )
         builder.setTargets(advices)
