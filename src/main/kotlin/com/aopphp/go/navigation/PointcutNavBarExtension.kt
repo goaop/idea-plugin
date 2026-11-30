@@ -20,8 +20,7 @@ class PointcutNavBarExtension : AbstractNavBarModelExtension() {
     override fun getPresentableText(item: Any?): String? {
         val file = item as? PointcutFile ?: return null
         val host = InjectedLanguageManager.getInstance(file.project).getInjectionHost(file) ?: return null
-        val owner = (host.parent as? ParameterList)?.parent
-        val text = when (owner) {
+        val text = when (val owner = (host.parent as? ParameterList)?.parent) {
             is PhpAttribute -> "#[${owner.text}]"
             is MethodReference -> "${owner.name}(${host.text})"
             else -> host.text
