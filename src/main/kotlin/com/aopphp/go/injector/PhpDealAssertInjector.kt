@@ -39,7 +39,7 @@ class PhpDealAssertInjector : MultiHostInjector {
         // Add @var hints for method parameters from the owning method's DocBlock
         if (owner is Method) {
             owner.docComment?.paramTags?.forEach { param ->
-                prefix += "/** @var ${param.type.toStringResolved()} \$${param.varName} */\n"
+                prefix += $$"/** @var $${param.type.toStringResolved()} $$${param.varName} */\n"
             }
         }
 
@@ -50,11 +50,11 @@ class PhpDealAssertInjector : MultiHostInjector {
             else -> null
         }
         if (classInstance != null && !classInstance.isInterface) {
-            prefix += "/** @var ${classInstance.fqn} \$this */\n"
-            prefix += "/** @var ${classInstance.fqn} \$__old */\n"
+            prefix += $$"/** @var $${classInstance.fqn} $this */\n"
+            prefix += $$"/** @var $${classInstance.fqn} $__old */\n"
         }
 
-        prefix += "/** @var mixed \$__result */\n"
+        prefix += $$"/** @var mixed $__result */\n"
         prefix += "/** @noinspection PhpVoidFunctionResultUsedInspection */\n"
         prefix += "return "
 

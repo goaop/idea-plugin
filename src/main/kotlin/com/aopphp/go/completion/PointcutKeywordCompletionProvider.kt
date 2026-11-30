@@ -32,7 +32,7 @@ class PointcutKeywordCompletionProvider : CompletionProvider<CompletionParameter
 
         // Suggest $this-> as a self-reference to pointcut-annotated members of the aspect class
         result.addElement(
-            LookupElementBuilder.create("\$this")
+            LookupElementBuilder.create($$"$this")
                 .withBoldness(true)
                 .withTypeText("self pointcut reference")
                 .withInsertHandler(SelfPointcutInsertHandler)

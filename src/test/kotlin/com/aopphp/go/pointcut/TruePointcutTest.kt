@@ -36,7 +36,7 @@ class TruePointcutTest {
     @Test
     fun `getClassFilter returns custom filter when provided`() {
         val customFilter = mock<PointFilter>()
-        val pointcut = TruePointcut(_classFilter = customFilter)
+        val pointcut = TruePointcut(classFilter = customFilter)
         assertSame(customFilter, pointcut.getClassFilter())
     }
 
@@ -61,13 +61,5 @@ class TruePointcutTest {
         val pointcut = TruePointcut()
         assertNotEquals(pointcut, null)
         assertNotEquals(pointcut, "string")
-    }
-
-    @Test
-    fun `classFilter can be set via JvmName setter`() {
-        val pointcut = TruePointcut()
-        val newFilter = mock<PointFilter>()
-        pointcut._classFilter = newFilter
-        assertSame(newFilter, pointcut.getClassFilter())
     }
 }

@@ -8,15 +8,13 @@ import java.util.regex.Pattern
 class SignaturePointcut(
     private val filterKind: Set<KindFilter>,
     private val name: String,
-    private val modifierFilter: PointFilter
+    private val modifierFilter: PointFilter,
+    private val classFilter: PointFilter = TruePointFilter
 ) : Pointcut {
 
     private val regexp: Pattern = NamePatterns.compile(name)
 
-    @set:JvmName("setClassFilter")
-    var _classFilter: PointFilter = TruePointFilter
-
-    override fun getClassFilter() = _classFilter
+    override fun getClassFilter() = classFilter
 
     override fun matches(element: PhpNamedElement): Boolean {
         if (!filterKind.supports(element)) return false
@@ -37,14 +35,14 @@ class SignaturePointcut(
         if (this === other) return true
         if (other !is SignaturePointcut) return false
         return filterKind == other.filterKind && name == other.name
-            && modifierFilter == other.modifierFilter && _classFilter == other._classFilter
+            && modifierFilter == other.modifierFilter && classFilter == other.classFilter
     }
 
     override fun hashCode(): Int {
         var result = filterKind.hashCode()
         result = 31 * result + name.hashCode()
         result = 31 * result + modifierFilter.hashCode()
-        result = 31 * result + _classFilter.hashCode()
+        result = 31 * result + classFilter.hashCode()
         return result
     }
 }

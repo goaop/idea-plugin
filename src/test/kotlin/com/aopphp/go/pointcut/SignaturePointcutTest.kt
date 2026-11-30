@@ -206,10 +206,9 @@ class SignaturePointcutTest {
     // ---- classFilter ----
 
     @Test
-    fun `classFilter can be set and retrieved`() {
-        val pointcut = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "foo", TruePointFilter)
+    fun `classFilter is passed through the constructor`() {
         val classFilter = mock<PointFilter>()
-        pointcut._classFilter = classFilter
+        val pointcut = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "foo", TruePointFilter, classFilter)
         assertSame(classFilter, pointcut.getClassFilter())
     }
 
@@ -219,8 +218,6 @@ class SignaturePointcutTest {
     fun `two pointcuts with same values are equal`() {
         val a = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "doSomething", TruePointFilter)
         val b = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "doSomething", TruePointFilter)
-        a._classFilter = TruePointFilter
-        b._classFilter = TruePointFilter
         assertEquals(a, b)
         assertEquals(a.hashCode(), b.hashCode())
     }
@@ -229,15 +226,12 @@ class SignaturePointcutTest {
     fun `two pointcuts with different names are not equal`() {
         val a = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "foo", TruePointFilter)
         val b = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "bar", TruePointFilter)
-        a._classFilter = TruePointFilter
-        b._classFilter = TruePointFilter
         assertNotEquals(a, b)
     }
 
     @Test
     fun `not equal to non-SignaturePointcut`() {
         val pointcut = SignaturePointcut(setOf(KindFilter.KIND_METHOD), "foo", TruePointFilter)
-        pointcut._classFilter = TruePointFilter
         assertNotEquals(pointcut, TruePointFilter)
     }
 

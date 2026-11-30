@@ -30,5 +30,5 @@ class PointcutQueryColorSettingsPage : ColorSettingsPage {
     override fun getAdditionalHighlightingTagToDescriptorMap(): Map<String, TextAttributesKey>? = null
     override fun getAttributeDescriptors() = DESCRIPTORS
     override fun getColorDescriptors(): Array<ColorDescriptor> = ColorDescriptor.EMPTY_ARRAY
-    override fun getDisplayName() = "Go! AOP Pointcut query"
+    override fun getDisplayName() = "Go! AOP Pointcut Query"
 }

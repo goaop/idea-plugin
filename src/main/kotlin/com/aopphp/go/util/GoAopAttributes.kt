@@ -33,7 +33,11 @@ object GoAopAttributes {
 
     /** Attributes whose `expression` argument is a pointcut expression */
     @JvmField
-    val EXPRESSION_ATTRIBUTES: Set<String> = ADVICE_ATTRIBUTES + POINTCUT + DECLARE_PARENTS
+    val EXPRESSION_ATTRIBUTES: Set<String> = buildSet {
+        addAll(ADVICE_ATTRIBUTES)
+        add(POINTCUT)
+        add(DECLARE_PARENTS)
+    }
 
     /** Attributes removed in Go! AOP 4.0, with the migration hint */
     @JvmField

@@ -122,7 +122,7 @@ class AttributePointcutExpressionIndex : FileBasedIndexExtension<String, Pointcu
         depth: Int = 0
     ): String {
         if (depth > 10 || selfPointcutMap.isEmpty()) return expression
-        return expression.replace(Regex("\\\$this->([a-zA-Z_][a-zA-Z0-9_]*)")) { matchResult ->
+        return expression.replace(Regex($$"\\$this->([a-zA-Z_][a-zA-Z0-9_]*)")) { matchResult ->
             val memberName = matchResult.groupValues[1]
             val referencedExpr = selfPointcutMap[memberName] ?: return@replace matchResult.value
             val inner = resolveThisReferences(referencedExpr, selfPointcutMap, depth + 1)
@@ -154,5 +154,5 @@ class AttributePointcutExpressionIndex : FileBasedIndexExtension<String, Pointcu
 
     override fun dependsOnFileContent() = true
 
-    override fun getVersion() = 11
+    override fun getVersion() = 12
 }
