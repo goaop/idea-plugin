@@ -27,32 +27,27 @@ class AttributeClassCompletionProvider : CompletionProvider<CompletionParameters
         context: ProcessingContext,
         result: CompletionResultSet
     ) {
-        // originalPosition is null when nothing has been typed yet (cursor is between '(' and ')').
-        // Fall back to parameters.position (the dummy-identifier element) for PSI structure navigation.
-        val originalPosition = parameters.originalPosition
-        val position = originalPosition ?: parameters.position
+        // Always inspect the completion copy (parameters.position): it contains the dummy identifier, so the
+        // class name is a complete NamespaceName even when the user has erased the last segment and the caret
+        // sits right after a separator ("Demo\Attribute\<caret>"). parameters.originalPosition must not be used
+        // here: in that case it is the token after the caret (")") and the typed namespace would be lost,
+        // so the selected FQN would be inserted after the existing "Demo\Attribute\" a second time.
+        val position = parameters.position
         val project = position.project
 
         // T_NAME_PART → NamespaceName → AnnotatedXxxPointcut
         val namespaceName = position.parent as? NamespaceName
-        val pointcutParent = namespaceName?.parent
-        val requiredBits = AttributeTargetUtil.requiredBitsFor(pointcutParent)
+        val requiredBits = AttributeTargetUtil.requiredBitsFor(namespaceName?.parent)
 
-        // When the user has already typed a namespace path (e.g. "Demo\Attribute\L"),
-        // override the prefix matcher to use the full path so that IntelliJ filters
-        // completions by the full FQN rather than just the last token.
-        // Strip the dummy identifier suffix so the prefix is the real typed text only.
-        val rawText = if (originalPosition != null) (namespaceName?.text ?: "") else ""
-        val existingText = rawText.removeSuffix(CompletionUtilCore.DUMMY_IDENTIFIER_TRIMMED)
-        val adjustedResult = if (existingText.contains('\\')) {
-            result.withPrefixMatcher(existingText)
-        } else {
-            result
-        }
+        // Use everything typed before the caret (e.g. "Demo\Attribute\L") as the prefix, so that IntelliJ
+        // filters by the full FQN and replaces the whole typed name, not just its last token.
+        val prefix = typedPrefix(namespaceName?.text)
+        val adjustedResult = result.withPrefixMatcher(prefix)
 
-        // Start offset of the NamespaceName in the injected document, used to
-        // remove the namespace prefix that IntelliJ leaves behind on insertion.
-        val nsStartOffset = if (originalPosition != null) (namespaceName?.textRange?.startOffset ?: -1) else -1
+        // Start offset of the NamespaceName in the injected document (offsets before the caret are the same in
+        // the completion copy and in the original file), used to remove any part of the typed name
+        // IntelliJ leaves behind on insertion.
+        val nsStartOffset = namespaceName?.textRange?.startOffset ?: -1
 
         // PhpAttributesFQNsIndex is a FileBasedIndex<String, Void> whose keys are the FQNs of all
         // PHP 8 Attribute classes in the project (classes decorated with #[\Attribute]).
@@ -65,9 +60,8 @@ class AttributeClassCompletionProvider : CompletionProvider<CompletionParameters
                     LookupElementBuilder.createWithSmartPointer(presentable, phpClass)
                         .withIcon(phpClass.getIcon(0))
                         .withInsertHandler { ctx, _ ->
-                            // IntelliJ replaces only the last token (e.g. "L") with the full FQN,
-                            // leaving the existing namespace prefix ("Demo\Attribute\") in place.
-                            // Delete it so we end up with exactly the selected FQN.
+                            // IntelliJ replaces only the prefix-matcher text; anything of the typed name it
+                            // leaves behind is deleted so we end up with exactly the FQN.
                             if (nsStartOffset >= 0 && ctx.startOffset > nsStartOffset) {
                                 ctx.document.deleteString(nsStartOffset, ctx.startOffset)
                                 ctx.commitDocument()
@@ -79,3 +73,7 @@ class AttributeClassCompletionProvider : CompletionProvider<CompletionParameters
         }
     }
 }
+
+/** Text typed before the caret: the part of [text] (taken from the completion copy) before the dummy identifier. */
+internal fun typedPrefix(text: String?): String =
+    text?.substringBefore(CompletionUtilCore.DUMMY_IDENTIFIER_TRIMMED) ?: ""

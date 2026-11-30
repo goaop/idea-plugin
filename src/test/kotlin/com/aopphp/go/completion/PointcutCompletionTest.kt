@@ -120,5 +120,70 @@ class PointcutCompletionTest : BasePlatformTestCase() {
             assertTrue("'public' expected", completions.any { it.lookupString == "public" })
         }
     }
-}
 
+    // ----- class name completion after a namespace separator -----
+
+    private fun addAttributeClasses() {
+        myFixture.addFileToProject(
+            "Loggable.php",
+            """
+            <?php
+            namespace Demo\Attribute;
+
+            #[\Attribute(\Attribute::TARGET_METHOD)]
+            class Loggable {}
+            """.trimIndent()
+        )
+    }
+
+    private fun addPlainClass() {
+        myFixture.addFileToProject(
+            "Example.php",
+            """
+            <?php
+            namespace Demo\Example;
+
+            class GeneralDemo { public function method() {} }
+            """.trimIndent()
+        )
+    }
+
+    /** Regression: completing right after "Demo\Attribute\" used to insert the FQN after the typed namespace. */
+    fun testAttributeCompletionAfterTrailingNamespaceSeparator() {
+        addAttributeClasses()
+        myFixture.configureByText("test.goaop", "@execution(Demo\\Attribute\\<caret>)")
+        completeAndSelect("Demo\\Attribute\\Loggable")
+        myFixture.checkResult("@execution(Demo\\Attribute\\Loggable<caret>)")
+    }
+
+    fun testAttributeCompletionWithPartialLastSegment() {
+        addAttributeClasses()
+        myFixture.configureByText("test.goaop", "@execution(Demo\\Attribute\\Lo<caret>)")
+        completeAndSelect("Demo\\Attribute\\Loggable")
+        myFixture.checkResult("@execution(Demo\\Attribute\\Loggable<caret>)")
+    }
+
+    /** Same regression for class names of a classFilter. */
+    fun testClassNameCompletionAfterTrailingNamespaceSeparator() {
+        addPlainClass()
+        myFixture.configureByText("test.goaop", "within(Demo\\Example\\<caret>)")
+        completeAndSelect("Demo\\Example\\GeneralDemo")
+        myFixture.checkResult("within(Demo\\Example\\GeneralDemo<caret>)")
+    }
+
+    fun testClassNameCompletionInExecutionAfterTrailingNamespaceSeparator() {
+        addPlainClass()
+        myFixture.configureByText("test.goaop", "execution(public Demo\\Example\\<caret>->method(*))")
+        completeAndSelect("Demo\\Example\\GeneralDemo")
+        myFixture.checkResult("execution(public Demo\\Example\\GeneralDemo<caret>->method(*))")
+    }
+
+    /** Runs basic completion and, unless the single candidate was inserted automatically, selects [lookupString]. */
+    private fun completeAndSelect(lookupString: String) {
+        val completions = myFixture.completeBasic() ?: return
+        val item = completions.firstOrNull { it.lookupString == lookupString }
+        assertNotNull("'$lookupString' expected among ${completions.map { it.lookupString }}", item)
+        myFixture.lookup.currentItem = item
+        myFixture.finishLookup(com.intellij.codeInsight.lookup.Lookup.NORMAL_SELECT_CHAR)
+    }
+}
