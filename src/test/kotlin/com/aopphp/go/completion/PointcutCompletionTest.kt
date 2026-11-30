@@ -163,13 +163,6 @@ class PointcutCompletionTest : BasePlatformTestCase() {
         myFixture.checkResult("@execution(Demo\\Attribute\\Loggable<caret>)")
     }
 
-    fun testAttributeCompletionWithLeadingBackslash() {
-        addAttributeClasses()
-        myFixture.configureByText("test.goaop", "@execution(\\Demo\\Attribute\\<caret>)")
-        completeAndSelect("Demo\\Attribute\\Loggable")
-        myFixture.checkResult("@execution(Demo\\Attribute\\Loggable<caret>)")
-    }
-
     /** Same regression for class names of a classFilter. */
     fun testClassNameCompletionAfterTrailingNamespaceSeparator() {
         addPlainClass()

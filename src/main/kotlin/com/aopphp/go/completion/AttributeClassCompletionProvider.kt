@@ -41,12 +41,12 @@ class AttributeClassCompletionProvider : CompletionProvider<CompletionParameters
 
         // Use everything typed before the caret (e.g. "Demo\Attribute\L") as the prefix, so that IntelliJ
         // filters by the full FQN and replaces the whole typed name, not just its last token.
-        val prefix = typedPrefix(namespaceName?.text).trimStart('\\')
+        val prefix = typedPrefix(namespaceName?.text)
         val adjustedResult = result.withPrefixMatcher(prefix)
 
         // Start offset of the NamespaceName in the injected document (offsets before the caret are the same in
-        // the completion copy and in the original file), used to remove whatever part of the typed name
-        // (e.g. a leading "\") IntelliJ leaves behind on insertion.
+        // the completion copy and in the original file), used to remove any part of the typed name
+        // IntelliJ leaves behind on insertion.
         val nsStartOffset = namespaceName?.textRange?.startOffset ?: -1
 
         // PhpAttributesFQNsIndex is a FileBasedIndex<String, Void> whose keys are the FQNs of all
@@ -61,7 +61,7 @@ class AttributeClassCompletionProvider : CompletionProvider<CompletionParameters
                         .withIcon(phpClass.getIcon(0))
                         .withInsertHandler { ctx, _ ->
                             // IntelliJ replaces only the prefix-matcher text; anything of the typed name it
-                            // leaves behind (e.g. a leading "\") is deleted so we end up with exactly the FQN.
+                            // leaves behind is deleted so we end up with exactly the FQN.
                             if (nsStartOffset >= 0 && ctx.startOffset > nsStartOffset) {
                                 ctx.document.deleteString(nsStartOffset, ctx.startOffset)
                                 ctx.commitDocument()
