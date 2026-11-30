@@ -36,7 +36,7 @@ class AspectInspectionsTest : BasePlatformTestCase() {
             }
             """
         )
-        assertTrue(problems().toString(), problems().any { it.contains("Advice method 'beforeFoo' must be public") })
+        assertTrue(problems().toString(), problems().any { it.contains("Behavior method 'beforeFoo' must be public") })
     }
 
     fun testMakePublicQuickFix() {
@@ -81,7 +81,7 @@ class AspectInspectionsTest : BasePlatformTestCase() {
             """
         )
         val problems = problems()
-        assertEquals(problems.toString(), 1, problems.count { it.contains("Only one advice attribute per method") })
+        assertEquals(problems.toString(), 1, problems.count { it.contains("Only one behavior attribute per method") })
     }
 
     fun testRemovedAspectAttributeIsReportedAndRemoved() {
@@ -127,6 +127,6 @@ class AspectInspectionsTest : BasePlatformTestCase() {
             """
         )
         val problems = problems()
-        assertEquals(problems.toString(), 1, problems.count { it.contains("Method returning by reference is matched by") })
+        assertEquals(problems.toString(), 1, problems.count { it.contains("is attached to a method returning by reference") })
     }
 }

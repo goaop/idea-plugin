@@ -8,7 +8,7 @@ import com.jetbrains.php.lang.psi.elements.StringLiteralExpression
 
 /**
  * Labels usages found inside Go! AOP pointcut expressions as
- * "References in AOP pointcuts" instead of the default "Unclassified".
+ * "References in matching rules" instead of the default "Unclassified".
  */
 class PointcutUsageTypeProvider : UsageTypeProvider {
 
@@ -19,6 +19,6 @@ class PointcutUsageTypeProvider : UsageTypeProvider {
     }
 
     companion object {
-        private val POINTCUT_USAGE_TYPE = UsageType { "References in AOP pointcuts" }
+        private val POINTCUT_USAGE_TYPE = UsageType { "References in matching rules" }
     }
 }

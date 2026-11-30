@@ -29,8 +29,8 @@ class ReturningByReferenceInspection : LocalInspectionTool() {
                 val advice = advices.first().fqn.removePrefix("\\")
                 holder.registerProblem(
                     nameIdentifier,
-                    "Method returning by reference is matched by '$advice' and can not be woven: " +
-                        "add '&& !matchReturningByReference()' to the pointcut",
+                    "Behavior '$advice' is attached to a method returning by reference, which Go! AOP 4.0 can not compile: " +
+                        "add '&& !matchReturningByReference()' to the matching rule",
                     ProblemHighlightType.GENERIC_ERROR_OR_WARNING
                 )
             }

@@ -38,8 +38,8 @@ object GoAopAttributes {
     /** Attributes removed in Go! AOP 4.0, with the migration hint */
     @JvmField
     val REMOVED_ATTRIBUTES: Map<String, String> = mapOf(
-        ASPECT to "The #[Aspect] attribute was removed in Go! AOP 4.0: aspects are identified by implementing Go\\Aop\\Aspect",
-        DECLARE_ERROR to "#[DeclareError] was removed in Go! AOP 4.0: emit the warning or throw the exception from a #[Before] or #[Around] advice",
+        ASPECT to "The #[Aspect] attribute was removed in Go! AOP 4.0: behavior classes (aspects) are identified by implementing Go\\Aop\\Aspect",
+        DECLARE_ERROR to "#[DeclareError] was removed in Go! AOP 4.0: emit the warning or throw the exception from a #[Before] or #[Around] behavior",
     )
 
     /** Returns the string literal holding the pointcut expression of [attribute], if it is a Go! AOP attribute */

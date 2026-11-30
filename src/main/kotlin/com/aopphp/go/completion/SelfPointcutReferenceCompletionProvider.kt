@@ -55,7 +55,7 @@ class SelfPointcutReferenceCompletionProvider : CompletionProvider<CompletionPar
                 result.addElement(
                     LookupElementBuilder.createWithSmartPointer(method.name, method)
                         .withIcon(method.getIcon(0))
-                        .withTypeText("Pointcut")
+                        .withTypeText("Named rule")
                 )
             }
     }
