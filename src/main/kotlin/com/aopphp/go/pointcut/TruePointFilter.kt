@@ -11,4 +11,6 @@ object TruePointFilter : PointFilter {
     override fun getKind() = KIND_ALL
     override fun hashCode() = 0
     override fun equals(other: Any?) = other is TruePointFilter
+
+    private fun readResolve(): Any = TruePointFilter
 }

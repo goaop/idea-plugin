@@ -37,9 +37,10 @@ object PhpClassUtil {
     @JvmStatic
     fun resolveNonProxyClass(fqn: String, phpIndex: PhpIndex): PhpClass? {
         val normalizedFqn = if (fqn.startsWith('\\')) fqn else "\\$fqn"
-        return (phpIndex.getClassesByFQN(normalizedFqn) +
-                phpIndex.getInterfacesByFQN(normalizedFqn) +
-                phpIndex.getTraitsByFQN(normalizedFqn))
-            .firstOrNull { !isAopProxy(it) }
+        return buildList {
+            addAll(phpIndex.getClassesByFQN(normalizedFqn))
+            addAll(phpIndex.getInterfacesByFQN(normalizedFqn))
+            addAll(phpIndex.getTraitsByFQN(normalizedFqn))
+        }.firstOrNull { !isAopProxy(it) }
     }
 }

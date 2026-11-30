@@ -1,5 +1,6 @@
 package com.aopphp.go.completion
 
+import com.aopphp.go.pattern.CodePattern
 import com.aopphp.go.psi.ClassFilter
 import com.aopphp.go.psi.NamespacePattern
 import com.aopphp.go.psi.PointcutTypes

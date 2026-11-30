@@ -160,9 +160,7 @@ object PointcutCompiler {
         if (returnTypePattern != null) {
             modifierFilter = AndPointFilter(modifierFilter, ReturnTypeFilter(returnTypePattern.text))
         }
-        val signaturePointcut = SignaturePointcut(kind, memberReference.memberNamePattern, modifierFilter)
-        signaturePointcut._classFilter = memberReference.classFilter
-        return signaturePointcut
+        return SignaturePointcut(kind, memberReference.memberNamePattern, modifierFilter, memberReference.classFilter)
     }
 
     @JvmStatic

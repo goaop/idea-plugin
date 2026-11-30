@@ -55,7 +55,7 @@ class AttributeClassCompletionProvider : CompletionProvider<CompletionParameters
         for (fqn in FileBasedIndex.getInstance().getAllKeys(PhpAttributesFQNsIndex.KEY, project)) {
             for (phpClass in phpIndex.getClassesByFQN(fqn)) {
                 if (!AttributeTargetUtil.isCompatible(phpClass, requiredBits)) continue
-                val presentable = phpClass.presentableFQN ?: continue
+                val presentable = phpClass.presentableFQN
                 adjustedResult.addElement(
                     LookupElementBuilder.createWithSmartPointer(presentable, phpClass)
                         .withIcon(phpClass.getIcon(0))

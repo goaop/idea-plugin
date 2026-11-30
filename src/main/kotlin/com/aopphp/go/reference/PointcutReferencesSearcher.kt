@@ -34,7 +34,7 @@ class PointcutReferencesSearcher :
         val target = params.elementToSearch
         if (target !is PhpNamedElement) return
 
-        val shortName = target.name?.takeIf { it.isNotEmpty() } ?: return
+        val shortName = target.name.takeIf { it.isNotEmpty() } ?: return
         val project = target.project
         val scope = params.effectiveSearchScope as? GlobalSearchScope
             ?: GlobalSearchScope.projectScope(project)
