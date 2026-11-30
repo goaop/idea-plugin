@@ -7,7 +7,6 @@ import com.aopphp.go.util.PhpClassUtil
 import com.intellij.codeInsight.completion.CompletionParameters
 import com.intellij.codeInsight.completion.CompletionProvider
 import com.intellij.codeInsight.completion.CompletionResultSet
-import com.intellij.codeInsight.completion.CompletionUtilCore
 import com.intellij.codeInsight.completion.PlainPrefixMatcher
 import com.intellij.codeInsight.lookup.LookupElementBuilder
 import com.intellij.psi.PsiElement
@@ -30,19 +29,18 @@ class ClassNameCompletionProvider : CompletionProvider<CompletionParameters>() {
         context: ProcessingContext,
         result: CompletionResultSet
     ) {
-        val originalPosition = parameters.originalPosition
-        val position = originalPosition ?: parameters.position
+        // Inspect the completion copy (parameters.position), which contains the dummy identifier: with
+        // "Demo\<caret>)" parameters.originalPosition is the ")" after the caret, so the typed namespace
+        // would be lost and the selected FQN inserted after "Demo\" a second time.
+        val position = parameters.position
         val project = position.project
 
         // --- Path 1: Valid PSI — NamespacePattern under ClassFilter exists ---
         val nsPattern = PsiTreeUtil.getParentOfType(position, NamespacePattern::class.java)
         if (nsPattern != null && nsPattern.parent is ClassFilter) {
             if (nsPattern.text.contains('*')) return
-            val rawText = if (originalPosition != null) nsPattern.text else ""
-            val prefix = rawText
-                .removeSuffix(CompletionUtilCore.DUMMY_IDENTIFIER_TRIMMED)
-                .trimStart('\\')
-            val nsStartOffset = if (originalPosition != null) nsPattern.textRange.startOffset else -1
+            val prefix = typedPrefix(nsPattern.text).trimStart('\\')
+            val nsStartOffset = nsPattern.textRange.startOffset
             addClasses(project, prefix, nsStartOffset, result)
             return
         }
@@ -50,8 +48,8 @@ class ClassNameCompletionProvider : CompletionProvider<CompletionParameters>() {
         // --- Path 2: Fallback — PSI is incomplete, collect prefix from raw token stream ---
         // The pattern already filtered positions so we know we're after execution/access/within
         // (with optional modifiers). Collect the typed namespace text by walking backwards
-        // through T_NAME_PART and T_NS_SEPARATOR tokens from originalPosition.
-        val (prefix, nsStartOffset) = collectNamespacePrefix(originalPosition)
+        // through T_NAME_PART and T_NS_SEPARATOR tokens from the completion position.
+        val (prefix, nsStartOffset) = collectNamespacePrefix(position)
         addClasses(project, prefix, nsStartOffset, result)
     }
 
@@ -73,7 +71,7 @@ class ClassNameCompletionProvider : CompletionProvider<CompletionParameters>() {
                 break
             }
         }
-        val text = parts.joinToString("") { it.first }.trimStart('\\')
+        val text = typedPrefix(parts.joinToString("") { it.first }).trimStart('\\')
         val startOffset = parts.firstOrNull()?.second ?: startElement.textRange.startOffset
         return Pair(text, startOffset)
     }
