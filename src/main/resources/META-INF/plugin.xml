@@ -68,6 +68,8 @@
 
         <iconProvider implementation="com.aopphp.go.provider.AspectIconProvider" order="first"/>
 
+        <navbar implementation="com.aopphp.go.navigation.PointcutNavBarExtension" order="first"/>
+
         <localInspection language="PHP" shortName="GoAopAdviceMethod" groupName="Go! AOP"
                          displayName="Invalid advice method"
                          enabledByDefault="true" level="ERROR"

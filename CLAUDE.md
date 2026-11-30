@@ -75,6 +75,7 @@ can explain the migration.
 | Annotators        | `AttributeAnnotator` / `PointcutAnnotator`                        | Attribute class checks; Go! AOP 4.0 errors and migration hints in pointcuts   |
 | Inspections       | `inspection/`                                                     | PHP-side aspect rules: public advices, one advice per method, removed attributes, advised by-reference methods |
 | References        | `reference/`                                                      | Navigation, Find Usages and Rename for classes, members and named pointcuts   |
+| Navigation bar    | `navigation/PointcutNavBarExtension`                              | Shows an injected pointcut by its host attribute or `PointcutBuilder` call    |
 
 ### Pointcut engine (`pointcut/`)
 
